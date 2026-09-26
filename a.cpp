@@ -23,24 +23,25 @@ int recur( vector<int>& arr, int i, int dp[] ){
 
 
 void solve(){
-	vector<int> arr = {1,4,2,-10,10,5};
-	// state  i
-	int dp[6];
-	memset(dp, -1, sizeof(dp));
+	int n , x;
+	cin>>n>>x;
+	vector<int> coins(n);
+	for( int i =0; i< n; i++)cin>>coins[i];
+	int dp[x+1];
+	memset(dp, 0x3f,sizeof(dp));
+	dp[0]=0;
+	// possibility 
+		for(int i =0; i<=x ; i++){
+			
+			for( int j = 0; j< n ; j++){
+				if(coins[j]<=i)
+				dp[i] = min(1+dp[i-coins[j]], dp[i]);
+			}
+		}	
+	//
+		cout << (dp[x] == 0x3f3f3f3f ? -1 : dp[x]) << endl;
+		return;
 	
-	int ans = recur(arr, 5, dp);
-	cout<<ans<<endl;
-
-	// tabulation
-	 vector<int> tab(6);
-	 tab[0] = max(0, arr[0]);
-	for( int i =1; i< 6; i++){
-		if(i>1){
-			tab[i] = max(arr[i]+ tab[i - 2], tab[i - 1]);
-		}else tab[i]= max(arr[i], tab[i-1]);
-
-	}
-	cout<<"tabulated ans"<< tab[5]<<endl;
 }
 
 
