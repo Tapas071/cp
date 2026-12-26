@@ -4,31 +4,14 @@ using namespace std;
 
 void solve()
 {
-	int n, x;
-	cin >> n >> x;
-	vector<int> price(n);
-	vector<int> pages(n);
-
-	for (int i = 0; i < n; i++)
-		cin >> price[i];
-
-	for (int i = 0; i < n; i++)
-		cin >> pages[i];
-	long long dp[n+1][x + 1], mod = 1e9 + 7; // whenever I am standing at the nth index with x+1 money left I have that much number of pages
-	memset(dp, 0, sizeof(dp));
-	dp[0][x] = 0;
-
-	for (int j = 1; j <= n; j++)
-	{
-		for (int money = 0; money <= x; money++)
-		{
-			dp[j][money] = dp[j - 1][money];
-			if (money >= price[j - 1])
-				dp[j][money] = max(pages[j - 1] + dp[j - 1][money - price[j - 1]], dp[j - 1][money]);
-		}
-	}
-	
-	cout << dp[n][x]<< endl;
+	long long n, m, l1,l2,r2,r1;
+	cin >> n >> m>>l1>>r1>>l2>>r2;
+	// case 1 
+	if(l1>=n)cout<<"Cat"<<endl;
+	else if(l1+m<=l2)cout<<"Fish"<<endl;
+	else if(l1>l2)cout<<"Cat"<<endl;
+	else if(l1<=l2)cout<<"Fish"<<endl;
+	else cout<<"OTHers"<<endl;
 	return;
 }
 
@@ -39,7 +22,7 @@ int main()
 	freopen("output.txt", "w", stdout);
 #endif
 	int t = 1;
-	// cin >> t;
+	cin >> t;
 	while (t--)
 	{
 		solve();

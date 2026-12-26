@@ -7,28 +7,28 @@ void solve()
 {
     int n ;
     cin>>n;
-    vector<int> nums;
-    unordered_map<int,int> m;
-    for( int i=0; i< n; i++){
-        int k;
-        cin>>k;
-        nums.push_back(k);
-        m[k]++;
-    }
-    for( int i =0; i<n; i++){
-        // cout<<m[nums[i]]<<" ";
-        if( m[nums[i]]>1){
-            cout<<-1<<endl;
-            return;
+    string s;
+    cin>>s;
+    vector<int> freq;
+    int ct=0;
+    for( auto ch : s){
+        if(ch=='R'){
+            ct++;
+        }
+        else {
+            if(ct)freq.push_back(ct);
+            ct =0;
         }
     }
-    // cout<<endl;
-    sort(nums.begin(), nums.end(), greater<int>());
-    for( int i =0; i< n; i++){
-        cout<<nums[i]<<" ";
-    }
-    cout<<endl;
+    if(ct)freq.push_back(ct);
     
+    int ans =0;
+    for( auto x : freq){
+        ans+=(x - floor(x/2));
+
+    }
+
+    cout<<s.size()-ans<<endl;
     return;
 }
 
