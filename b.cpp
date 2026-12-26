@@ -1,34 +1,22 @@
 #include <bits/stdc++.h>
 using namespace std;
-// powershell  terminal cmd to run the code:  g++ b.cpp -o a.exe ; .\a.exe
-// powershell cmd to push into git:  git status; git add .; git commit -m "adding a few cf question"; git push
+
+
 
 void solve()
 {
-    int n ;
-    cin>>n;
-    string s;
-    cin>>s;
-    vector<int> freq;
-    int ct=0;
-    for( auto ch : s){
-        if(ch=='R'){
-            ct++;
-        }
-        else {
-            if(ct)freq.push_back(ct);
-            ct =0;
-        }
-    }
-    if(ct)freq.push_back(ct);
-    
-    int ans =0;
-    for( auto x : freq){
-        ans+=(x - floor(x/2));
+   long long n,zero=0,one=0;
+   cin>>n;
+   vector<int> nums(n);
+   for( int i =0;i<n;i++){
+    cin>>nums[i];
+    if(nums[i]==0)zero++;
+    if(nums[i]==1)one++;
 
-    }
-
-    cout<<s.size()-ans<<endl;
+   }
+   if(zero>0)
+   cout<<one*(1ll<<zero)<<endl;
+else cout<<one<<endl;
     return;
 }
 
@@ -46,3 +34,8 @@ int main()
     }
     return 0;
 }
+
+// powershell  terminal cmd to run the code:  g++ b.cpp -o a.exe ; .\a.exe
+// powershell cmd to push into git:  git status; git add .; git commit -m "adding a few cf question"; git push
+
+// cmd prompt cmd to create a file and paste content to that directory:  copy b.cpp .\cf\b\1582b.cpp
